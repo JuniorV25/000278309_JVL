@@ -262,7 +262,7 @@
 						"type": "address"
 					}
 				],
-				"name": "balanceOfBFC",
+				"name": "balanceOfBFT",
 				"outputs": [
 					{
 						"internalType": "uint256",
@@ -429,7 +429,7 @@
 			},
 			{
 				"inputs": [],
-				"name": "totalSupplyBFC",
+				"name": "totalSupplyBFT",
 				"outputs": [
 					{
 						"internalType": "uint256",
@@ -692,11 +692,11 @@
 			]
 		},
 		"contracts/22_BallenitaFCToken.sol": {
-			"keccak256": "0x65412a91d5b98f6b9f7b906316e7cb777ec249ea71d9f86ed141bae24b050010",
+			"keccak256": "0xfb72330a2af9075d97794aa08f65a2d9213e9fb699550d5c955f69a67ded3bdc",
 			"license": "GPL-3.0",
 			"urls": [
-				"bzz-raw://33b3ed9be73841809ef7efaa3cbd1744def40fd2d9b4920028b45d1bd36323a7",
-				"dweb:/ipfs/Qmc1YAQWZDbyE8A4m1HP6TSAoYCRaLqMcQRN8Yy8LEdsdQ"
+				"bzz-raw://2aa708a3a5df36ce168f68de60f7d8cb86446d8719c0602132352a13b646a010",
+				"dweb:/ipfs/QmczM6MQbkCBymdtJJ43MdCsaVL2dpcR4fMhUhmsv54drs"
 			]
 		}
 	},
