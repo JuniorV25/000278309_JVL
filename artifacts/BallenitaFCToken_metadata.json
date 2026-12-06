@@ -149,6 +149,31 @@
 					{
 						"indexed": true,
 						"internalType": "address",
+						"name": "invocador",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "bft",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "ethEnviado",
+						"type": "uint256"
+					}
+				],
+				"name": "CompraTokens",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
 						"name": "previousOwner",
 						"type": "address"
 					},
@@ -288,6 +313,25 @@
 						"internalType": "uint8",
 						"name": "",
 						"type": "uint8"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "donadores",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
 					}
 				],
 				"stateMutability": "view",
@@ -692,11 +736,11 @@
 			]
 		},
 		"contracts/22_BallenitaFCToken.sol": {
-			"keccak256": "0xfb72330a2af9075d97794aa08f65a2d9213e9fb699550d5c955f69a67ded3bdc",
+			"keccak256": "0x13083ef6165dcf5ac92ba3f3af3f6c226494fde4477cd7d131d132159bd69b22",
 			"license": "GPL-3.0",
 			"urls": [
-				"bzz-raw://2aa708a3a5df36ce168f68de60f7d8cb86446d8719c0602132352a13b646a010",
-				"dweb:/ipfs/QmczM6MQbkCBymdtJJ43MdCsaVL2dpcR4fMhUhmsv54drs"
+				"bzz-raw://a44189ed25a3c1601a72bab5b77ea6a04a71fda858c97100660af85419076705",
+				"dweb:/ipfs/QmXvZ3W1KF1TW2TERsviRZHtxEzxdAwPfVkvpcXxtSYzR3"
 			]
 		}
 	},

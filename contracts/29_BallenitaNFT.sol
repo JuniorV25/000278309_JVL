@@ -13,31 +13,47 @@ contract BallenitaNFT is ERC721, Ownable {
         string nombre;
         uint256 level;  // normal, plateado, dorado
         uint256 rareza; // comun, escaso, muy escaso
+        string uriIPFS;
     }
 
     mapping(uint256 => Poster) private posters;
 
-    constructor() ERC721("Galeria de Ballenita FC", "BART") Ownable(msg.sender) {}
+    constructor() ERC721("Galeria de Ballenita FC", "BART") Ownable(msg.sender) {
 
-    function mint(
-        address _to,
-        string memory _nombre,
-        uint256 _level,
-        uint256 _rareza
-    ) public onlyOwner {
-        uint256 tokenId = _nextTokenId++;
+    }
 
-        posters[tokenId] = Poster(tokenId, _nombre, _level, _rareza);
+    function agregarPoster(address _to, string memory _nombre, uint256 _level, uint256 _rareza, string memory _uriIPFS) public onlyOwner {
+        uint256 tokenId = ++_nextTokenId;
+
+        posters[tokenId] = Poster(tokenId, _nombre, _level, _rareza, _uriIPFS);
 
         _safeMint(_to, tokenId);
     }
 
-    function obtenerPoster(uint256 tokenId) external view returns (Poster memory) {
-        return posters[tokenId];
+    function verPoster(uint256 _tokenId) public view returns (uint256 id, string memory nombre, uint256 level, uint256 rareza, string memory uriIPFS) {
+        require(_ownerOf(_tokenId) != address(0), "El NFT no existe");
+
+        Poster memory poster = posters[_tokenId];
+
+        return(poster.id, poster.nombre, poster.level, poster.rareza, poster.uriIPFS);
     }
 
-    function subirNivel(uint256 tokenId) external onlyOwner {
-        posters[tokenId].level += 1;
+    function verPosterDe(address propietario) public view returns (Poster[] memory) {
+        uint256 cantidad = balanceOf(propietario);
+
+        Poster[] memory resultado = new Poster[](cantidad);
+
+        uint256 contador = 0;
+
+        for(uint256 i = 1; i <= _nextTokenId; i++) {
+            if(_ownerOf(i) == propietario) {
+                resultado[contador] = posters[i];
+                contador++;
+            }
+        }
+
+        return resultado;
+
     }
 
 }

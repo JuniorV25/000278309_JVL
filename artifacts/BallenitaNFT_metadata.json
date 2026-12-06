@@ -233,6 +233,39 @@
 				"inputs": [
 					{
 						"internalType": "address",
+						"name": "_to",
+						"type": "address"
+					},
+					{
+						"internalType": "string",
+						"name": "_nombre",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_level",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_rareza",
+						"type": "uint256"
+					},
+					{
+						"internalType": "string",
+						"name": "_uriIPFS",
+						"type": "string"
+					}
+				],
+				"name": "agregarPoster",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
 						"name": "to",
 						"type": "address"
 					},
@@ -264,6 +297,24 @@
 					}
 				],
 				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_id",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_rareza",
+						"type": "uint256"
+					}
+				],
+				"name": "cambiarRareza",
+				"outputs": [],
+				"stateMutability": "nonpayable",
 				"type": "function"
 			},
 			{
@@ -310,34 +361,6 @@
 				"type": "function"
 			},
 			{
-				"inputs": [
-					{
-						"internalType": "address",
-						"name": "_to",
-						"type": "address"
-					},
-					{
-						"internalType": "string",
-						"name": "_nombre",
-						"type": "string"
-					},
-					{
-						"internalType": "uint256",
-						"name": "_level",
-						"type": "uint256"
-					},
-					{
-						"internalType": "uint256",
-						"name": "_rareza",
-						"type": "uint256"
-					}
-				],
-				"name": "mint",
-				"outputs": [],
-				"stateMutability": "nonpayable",
-				"type": "function"
-			},
-			{
 				"inputs": [],
 				"name": "name",
 				"outputs": [
@@ -345,47 +368,6 @@
 						"internalType": "string",
 						"name": "",
 						"type": "string"
-					}
-				],
-				"stateMutability": "view",
-				"type": "function"
-			},
-			{
-				"inputs": [
-					{
-						"internalType": "uint256",
-						"name": "tokenId",
-						"type": "uint256"
-					}
-				],
-				"name": "obtenerPoster",
-				"outputs": [
-					{
-						"components": [
-							{
-								"internalType": "uint256",
-								"name": "id",
-								"type": "uint256"
-							},
-							{
-								"internalType": "string",
-								"name": "nombre",
-								"type": "string"
-							},
-							{
-								"internalType": "uint256",
-								"name": "level",
-								"type": "uint256"
-							},
-							{
-								"internalType": "uint256",
-								"name": "rareza",
-								"type": "uint256"
-							}
-						],
-						"internalType": "struct BallenitaNFT.Poster",
-						"name": "",
-						"type": "tuple"
 					}
 				],
 				"stateMutability": "view",
@@ -502,19 +484,6 @@
 			{
 				"inputs": [
 					{
-						"internalType": "uint256",
-						"name": "tokenId",
-						"type": "uint256"
-					}
-				],
-				"name": "subirNivel",
-				"outputs": [],
-				"stateMutability": "nonpayable",
-				"type": "function"
-			},
-			{
-				"inputs": [
-					{
 						"internalType": "bytes4",
 						"name": "interfaceId",
 						"type": "bytes4"
@@ -597,6 +566,91 @@
 				"name": "transferOwnership",
 				"outputs": [],
 				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_tokenId",
+						"type": "uint256"
+					}
+				],
+				"name": "verPoster",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "id",
+						"type": "uint256"
+					},
+					{
+						"internalType": "string",
+						"name": "nombre",
+						"type": "string"
+					},
+					{
+						"internalType": "uint256",
+						"name": "level",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "rareza",
+						"type": "uint256"
+					},
+					{
+						"internalType": "string",
+						"name": "uriIPFS",
+						"type": "string"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "propietario",
+						"type": "address"
+					}
+				],
+				"name": "verPosterDe",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "uint256",
+								"name": "id",
+								"type": "uint256"
+							},
+							{
+								"internalType": "string",
+								"name": "nombre",
+								"type": "string"
+							},
+							{
+								"internalType": "uint256",
+								"name": "level",
+								"type": "uint256"
+							},
+							{
+								"internalType": "uint256",
+								"name": "rareza",
+								"type": "uint256"
+							},
+							{
+								"internalType": "string",
+								"name": "uriIPFS",
+								"type": "string"
+							}
+						],
+						"internalType": "struct BallenitaNFT.Poster[]",
+						"name": "",
+						"type": "tuple[]"
+					}
+				],
+				"stateMutability": "view",
 				"type": "function"
 			}
 		],
@@ -752,7 +806,7 @@
 	},
 	"settings": {
 		"compilationTarget": {
-			"contracts/29_BallenitaNFT.sol": "BallenitaNFT"
+			"contracts/30_BallenitaIPFS.sol": "BallenitaNFT"
 		},
 		"evmVersion": "osaka",
 		"libraries": {},
@@ -894,12 +948,12 @@
 				"dweb:/ipfs/QmVUSvooZKEdEdap619tcJjTLcAuH6QBdZqAzWwnAXZAWJ"
 			]
 		},
-		"contracts/29_BallenitaNFT.sol": {
-			"keccak256": "0x00de4eea7c7fcef7d61d4be13468bb0d4ca2bdc5ecf527ec76c3d160a4924a2f",
+		"contracts/30_BallenitaIPFS.sol": {
+			"keccak256": "0xd39e06ef05c70dcbf498225e90c677921025d8e4d5ba7730aea1e7fd7628fc21",
 			"license": "GPL-3.0",
 			"urls": [
-				"bzz-raw://61233beba144ab6d2e8f7b8c62919aa1a37edd4b37bae41d1f552e392074ac4f",
-				"dweb:/ipfs/QmexpGNGe213VDQNLzgmUxnc3pCog83CFgHuvFCcKTub8M"
+				"bzz-raw://9f2081abc92a6b4b61435cb05a331fc5b750496cdad361670ce459f85cc50312",
+				"dweb:/ipfs/QmfKyGuMQPdJjxyg33TgHKdYs79mSGqiQ2raQTPsexa335"
 			]
 		}
 	},
